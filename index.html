@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Testing - Mobile Drug Testing Services</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      background: #90e0ef;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      margin-top: 20px;
+      background: #0077b6;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #0077b6;
+      margin-bottom: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      margin: 10px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    ul li::before {
+      content: "✔";
+      color: #0077b6;
+      position: absolute;
+      left: 0;
+    }
+    .contact-form {
+      background: #f1f1f1;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #0077b6;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    footer {
+      background: #023e8a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Prime Testing</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Reliable Mobile Drug & Alcohol Testing</h1>
+    <p>Certified by TEAMCME – Mobile Specimen Collection at Your Convenience.</p>
+    <a href="tel:5106927681" class="btn">📞 Call Now</a>
+    <a href="mailto:info@testwithprime.com" class="btn">✉️ Email Us</a>
+  </div>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      At <strong>Prime Testing</strong>, we provide <strong>mobile specimen collection 
+      and drug testing services</strong> designed to meet the needs of employers, DOT 
+      compliance, and individuals. Our team is <strong>TEAMCME Certified</strong>, ensuring 
+      accurate, professional, and confidential testing every time.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <ul>
+      <li>DOT & Non-DOT Drug Testing</li>
+      <li>Mobile Specimen Collection</li>
+      <li>Workplace Testing Programs</li>
+      <li>Pre-Employment Testing</li>
+      <li>Random & Post-Accident Testing</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>📍 Location:</strong> Mobile Services (We come to you!)</p>
+    <p><strong>📞 Phone:</strong> <a href="tel:5106927681">510-692-7681</a></p>
+    <p><strong>✉️ Email:</strong> <a href="mailto:info@testwithprime.com">info@testwithprime.com</a></p>
+
+    <button id="showFormBtn" class="btn">📩 Message Us</button>
+
+    <div id="contactFormContainer" style="display:none; margin-top:20px;">
+      <form id="contactForm" action="https://formspree.io/f/xldpbdgz" method="POST">
+        <input type="hidden" name="_subject" value="Prime Testing Contact Form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p id="formResponse" style="color: green; display: none; margin-top: 10px;"></p>
+    </div>
+  </section>
+
+  <script>
+    const showFormBtn = document.getElementById("showFormBtn");
+    const formContainer = document.getElementById("contactFormContainer");
+    const form = document.getElementById("contactForm");
+    const responseMsg = document.getElementById("formResponse");
+
+    showFormBtn.addEventListener("click", () => {
+      formContainer.style.display = "block";
+      showFormBtn.style.display = "none";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          responseMsg.textContent = "✅ Thanks! Your message has been sent.";
+          responseMsg.style.display = "block";
+          responseMsg.style.color = "green";
+          form.reset();
+        } else {
+          responseMsg.textContent = "⚠️ Oops! Something went wrong. Please try again.";
+          responseMsg.style.display = "block";
+          responseMsg.style.color = "red";
+        }
+      } catch (error) {
+        responseMsg.textContent = "⚠️ Network error. Please try again.";
+        responseMsg.style.display = "block";
+        responseMsg.style.color = "red";
+      }
+    });
+  </script>
+
+  <footer>
+    © 2025 Prime Testing | Certified by TEAMCME | Confidential & Reliable Testing Services
+  </footer>
+</body>
+</html>
